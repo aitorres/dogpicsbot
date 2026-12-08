@@ -61,17 +61,16 @@ DOGS_API_BREED_LIST_URL: str = "https://dog.ceo/api/breeds/list/all"
 RANDOMFOX_API_URL: str = "https://randomfox.ca/floof/"
 
 
-# src: https://gist.github.com/bcnzer/2e1e392e355dc95b7f3da98a0b2ade9d
 WOLF_PICTURES: List[str] = [
-    "https://wolftracker9eee.blob.core.windows.net/wolfpictures-mock/wolf1.png",
-    "https://wolftracker9eee.blob.core.windows.net/wolfpictures-mock/wolf2.png",
-    "https://wolftracker9eee.blob.core.windows.net/wolfpictures-mock/wolf3.png",
-    "https://wolftracker9eee.blob.core.windows.net/wolfpictures-mock/wolf4.png",
-    "https://wolftracker9eee.blob.core.windows.net/wolfpictures-mock/wolf5.png",
-    "https://wolftracker9eee.blob.core.windows.net/wolfpictures-mock/wolf6.png",
-    "https://wolftracker9eee.blob.core.windows.net/wolfpictures-mock/wolf7.png",
-    "https://wolftracker9eee.blob.core.windows.net/wolfpictures-mock/wolf8.png",
-    "https://wolftracker9eee.blob.core.windows.net/wolfpictures-mock/wolf9.png",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Eurasian_wolf_2.jpg/1280px-Eurasian_wolf_2.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Kolm%C3%A5rden_Wolf.jpg/1280px-Kolm%C3%A5rden_Wolf.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Canis_lupus_-_Wildpark_Kn%C3%BCll_01.jpg/1280px-Canis_lupus_-_Wildpark_Kn%C3%BCll_01.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Canis_lupus_Ernstbrunn.jpg/1280px-Canis_lupus_Ernstbrunn.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Canis_lupus_Kopf.JPG/1280px-Canis_lupus_Kopf.JPG",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Canis_lupus_PO.jpg/1280px-Canis_lupus_PO.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Canis_lupus_arctos_PO.jpg/1280px-Canis_lupus_arctos_PO.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Canis_lupus_baileyi_running.jpg/1280px-Canis_lupus_baileyi_running.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Canis_lupus_signatus_-_01.jpg/1280px-Canis_lupus_signatus_-_01.jpg",
 ]
 
 
