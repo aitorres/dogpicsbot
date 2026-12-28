@@ -377,6 +377,49 @@ async def test_handle_text_messages_for_group_message_with_dogs(
     assert caption in DOG_SOUNDS
 
 
+@pytest.mark.parametrize(
+    "message,photo_url,caption",
+    [
+        ("(dog)", "https://dog.pics/dog.png", None),
+        ("look,dog", "https://dog.pics/dog.png", None),
+        ("¿perro?", "https://dog.pics/dog.png", None),
+        ("@pup", "https://dog.pics/dog.png", None),
+        ("¡sad!", "https://dog.pics/dog.png", "Don't be sad, have a cute dog!"),
+        ("(fox)", "https://fox.pics/fox.png", None),
+        ("(🐶)", "https://dog.pics/dog.png", None),
+        ("hello🐶", "https://dog.pics/dog.png", None),
+        ("(😢)", "https://dog.pics/dog.png", "Don't be sad, have a cute dog!"),
+        ("hello🦊", "https://fox.pics/fox.png", None),
+        ("hello🐺", None, "Howl!"),
+        ("?!@#$%^&*()", None, None),
+        ("(plants) [flowers]", None, None),
+    ],
+)
+async def test_handle_text_messages_with_symbols(
+    monkeypatch: pytest.MonkeyPatch, message: str, photo_url: Optional[str], caption: Optional[str]
+):
+    """Punctuation and symbols should not hide trigger words or supported emoji."""
+    bot = get_mock_bot(monkeypatch)
+    bot.sad_message_response_probability = 1.0
+    update = get_mock_update(message=message)
+    context = get_mock_context()
+
+    await bot.handle_text_messages(update, context)
+
+    if photo_url is None and caption is None:
+        assert context.bot.photos == []
+        return
+
+    assert len(context.bot.photos) == 1
+    _, _, actual_url, actual_caption = context.bot.photos[0]
+    if photo_url is not None:
+        assert actual_url == photo_url
+    else:
+        assert actual_url in WOLF_PICTURES
+    if caption is not None:
+        assert actual_caption == caption
+
+
 async def test_handle_text_messages_for_group_message_without_dogs(monkeypatch: pytest.MonkeyPatch):
     """
     Unit test to verify that the bot does not send a dog picture if
