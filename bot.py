@@ -13,6 +13,7 @@ import logging
 import os
 import random
 from typing import List
+from unicodedata import category
 
 import requests
 from dotenv import load_dotenv
@@ -278,7 +279,22 @@ class DogPicsBot:
         Checks if a message comes from a group. If that is not the case,
         or if the message includes a trigger word, replies with a dog picture.
         """
-        words = set(update.message.text.lower().split())
+        # Treat punctuation and symbols as word separators, but preserve
+        # supported emoji as standalone tokens (even when adjacent to text).
+        emoji_triggers = {
+            trigger
+            for trigger in (
+                self.dog_triggers + self.fox_triggers + self.wolf_triggers + self.sad_triggers
+            )
+            if len(trigger) == 1 and category(trigger).startswith("S")
+        }
+        normalized = "".join(
+            f" {char} "
+            if char in emoji_triggers
+            else " " if category(char).startswith(("P", "S")) else char
+            for char in update.message.text.lower()
+        )
+        words = set(normalized.split())
 
         # Possibility: received message mentions a specific breed
         mentioned_breed = get_mentioned_breed(self.breeds, words)
